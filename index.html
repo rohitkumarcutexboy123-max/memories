@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Journey 2025-2026</title>
+    <style>
+        :root { --red: #ff4d4d; --gold: #ffd700; --dark-red: #b30000; }
+        
+        body {
+            margin: 0; padding: 0; background: #fff0f0;
+            font-family: 'Georgia', serif;
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh; overflow: hidden;
+        }
+
+        /* --- Upload Panel --- */
+        #upload-panel {
+            position: relative; z-index: 1000;
+            background: white; padding: 30px; border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            text-align: center; width: 320px; border: 4px solid var(--red);
+        }
+
+        .btn-confirm {
+            background: var(--red); color: white; border: none;
+            padding: 12px; width: 100%; border-radius: 8px;
+            font-size: 1.1rem; cursor: pointer; display: none; margin-top: 15px;
+        }
+
+        /* --- Decorative Photo Frame --- */
+        #photo-frame {
+            display: none; width: 300px; height: 450px;
+            background: white; position: relative; z-index: 20;
+            border: 8px solid var(--gold);
+            outline: 12px solid var(--red);
+            box-shadow: 0 0 40px rgba(0,0,0,0.3);
+            text-align: center; cursor: pointer;
+        }
+        #photo-frame img { width: 90%; height: 75%; object-fit: cover; margin-top: 5%; border: 2px solid #eee; }
+        .title-num { font-size: 2.5rem; color: var(--red); font-weight: bold; margin: 5px; }
+
+        /* --- Main Red Card --- */
+        #main-card {
+            display: none; width: 320px; height: 480px;
+            background: var(--red); border: 10px double var(--gold);
+            position: relative; flex-direction: column;
+            justify-content: center; align-items: center;
+            cursor: pointer; z-index: 10; color: white;
+        }
+
+        /* --- Rose & Birds Animation --- */
+        #rose-garden {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 240, 240, 0.9); z-index: 2000;
+            justify-content: center; align-items: center; flex-direction: column;
+        }
+
+        .big-rose { font-size: 150px; position: relative; filter: drop-shadow(0 0 20px var(--red)); }
+
+        .bird {
+            position: absolute; font-size: 30px;
+            animation: orbit 4s linear infinite;
+        }
+
+        @keyframes orbit {
+            from { transform: rotate(0deg) translateX(120px) rotate(0deg); }
+            to { transform: rotate(360deg) translateX(120px) rotate(-360deg); }
+        }
+
+        .blink { animation: blinkAni 0.8s infinite; }
+        @keyframes blinkAni { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+        /* --- Other Elements --- */
+        .curtain { position: fixed; top: 0; width: 50%; height: 100%; background: var(--red); z-index: 500; transition: 0.8s ease-in-out; }
+        #parda-l { left: -50%; border-right: 5px ridge var(--gold); }
+        #parda-r { right: -50%; border-left: 5px ridge var(--gold); }
+
+        .bg-el { position: fixed; top: -50px; pointer-events: none; z-index: -1; animation: fall linear infinite; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+
+        #end-screen, #cake-screen, #welcome-screen { display: none; text-align: center; color: var(--red); z-index: 50; cursor: pointer; }
+    </style>
+</head>
+<body>
+
+    <audio id="player" loop></audio>
+
+    <div id="upload-panel">
+        <h2 style="color:var(--red)">Magic Setup ✨</h2>
+        <div style="text-align:left; margin-bottom:15px;">
+            <label>Upload Music:</label><br>
+            <input type="file" id="m-up" accept="audio/*">
+        </div>
+        <div style="text-align:left; margin-bottom:15px;">
+            <label>Upload Photos:</label><br>
+            <input type="file" id="p-up" accept="image/*" multiple>
+        </div>
+        <button id="ok-btn" class="btn-confirm" onclick="initJourney()">Ready to Start!</button>
+    </div>
+
+    <div id="parda-l" class="curtain"></div>
+    <div id="parda-r" class="curtain"></div>
+
+    <div id="main-card" onclick="startTheShow()">
+        <h1 class="blink" style="text-align: center; padding: 20px;">START THE JOURNEY<br>2025 to 2026</h1>
+    </div>
+
+    <div id="photo-frame" onclick="nextSlide()">
+        <div id="slide-num" class="title-num blink">1</div>
+        <img id="main-img" src="" alt="Memory">
+    </div>
+
+    <div id="end-screen" onclick="showCake()">
+        <h1 class="blink" style="font-size: 3.5rem;">END OF 2025</h1>
+    </div>
+
+    <div id="cake-screen" onclick="blow()">
+        <h1 style="font-size: 3rem;">2026</h1>
+        <div style="font-size: 130px;">🎂</div>
+        <div id="candle" style="font-size: 40px;">🕯️</div>
+    </div>
+
+    <div id="welcome-screen" onclick="showFinalRose()">
+        <h1 class="blink" style="font-size: 3.5rem;">❤️ WELCOME 2026 ❤️</h1>
+        <p style="color: grey;">(Tap me for a surprise!)</p>
+    </div>
+
+    <div id="rose-garden">
+        <div class="big-rose">🌹
+            <div class="bird" style="animation-delay: 0s;">✨🕊️</div>
+            <div class="bird" style="animation-delay: -1s;">✨🕊️</div>
+            <div class="bird" style="animation-delay: -2s;">✨🕊️</div>
+            <div class="bird" style="animation-delay: -3s;">✨🕊️</div>
+        </div>
+        <h2 class="blink" style="color: var(--red); margin-top: 50px;">A Beautiful Year Awaits!</h2>
+    </div>
+
+    <script>
+        let photos = [];
+        let index = 0;
+        const player = document.getElementById('player');
+        const mInput = document.getElementById('m-up');
+        const pInput = document.getElementById('p-up');
+        const okBtn = document.getElementById('ok-btn');
+
+        [mInput, pInput].forEach(input => {
+            input.onchange = () => { if(mInput.files[0] && pInput.files.length > 0) okBtn.style.display = 'block'; }
+        });
+
+        function initJourney() {
+            player.src = URL.createObjectURL(mInput.files[0]);
+            photos = Array.from(pInput.files).map(f => URL.createObjectURL(f));
+            document.getElementById('upload-panel').style.display = 'none';
+            document.getElementById('main-card').style.display = 'flex';
+            spawnBG();
+        }
+
+        function spawnBG() {
+            for(let i=0; i<40; i++){
+                let h = document.createElement('div');
+                h.className = 'bg-el';
+                h.innerHTML = Math.random() > 0.5 ? '❤️' : '✨';
+                h.style.left = Math.random() * 100 + 'vw';
+                h.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                h.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                document.body.appendChild(h);
+            }
+        }
+
+        function startTheShow() {
+            player.play();
+            document.getElementById('main-card').style.display = 'none';
+            pardaAnimation();
+            setTimeout(() => {
+                document.getElementById('photo-frame').style.display = 'block';
+                document.getElementById('main-img').src = photos[0];
+            }, 800);
+        }
+
+        function nextSlide() {
+            if(index < photos.length - 1) {
+                index++;
+                pardaAnimation();
+                setTimeout(() => {
+                    document.getElementById('slide-num').innerText = index + 1;
+                    document.getElementById('main-img').src = photos[index];
+                }, 800);
+            } else {
+                document.getElementById('photo-frame').style.display = 'none';
+                document.getElementById('end-screen').style.display = 'block';
+            }
+        }
+
+        function pardaAnimation() {
+            const l = document.getElementById('parda-l'), r = document.getElementById('parda-r');
+            l.style.left = '0'; r.style.right = '0';
+            setTimeout(() => { l.style.left = '-50%'; r.style.right = '-50%'; }, 1200);
+        }
+
+        function showCake() {
+            document.getElementById('end-screen').style.display = 'none';
+            document.getElementById('cake-screen').style.display = 'block';
+        }
+
+        function blow() {
+            document.getElementById('candle').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('cake-screen').style.display = 'none';
+                document.getElementById('welcome-screen').style.display = 'block';
+            }, 1500);
+        }
+
+        function showFinalRose() {
+            document.getElementById('welcome-screen').style.display = 'none';
+            document.getElementById('rose-garden').style.display = 'flex';
+        }
+    </script>
+</body>
+</html>
